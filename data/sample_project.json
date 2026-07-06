@@ -1,0 +1,61 @@
+{
+  "project_name": "Filtration System Panel",
+  "circuits": [
+    {
+      "circuit_id": "CIR-001",
+      "description": "Main Pump Feeder",
+      "load": {
+        "tag": "-M1",
+        "description": "Main Circulation Pump",
+        "power_kw": 7.5,
+        "voltage_v": 400,
+        "supply_type": "3AC",
+        "power_factor": 0.82,
+        "efficiency": 0.90,
+        "demand_factor": 1.0
+      }
+    },
+    {
+      "circuit_id": "CIR-002",
+      "description": "Secondary Pump Feeder",
+      "load": {
+        "tag": "-M2",
+        "description": "Secondary Pump",
+        "power_kw": 4.0,
+        "voltage_v": 400,
+        "supply_type": "3AC",
+        "power_factor": 0.84,
+        "efficiency": 0.88,
+        "demand_factor": 0.8
+      }
+    },
+    {
+      "circuit_id": "CIR-003",
+      "description": "Cooling Fan Feeder",
+      "load": {
+        "tag": "-M3",
+        "description": "Cooling Fan",
+        "power_kw": 1.5,
+        "voltage_v": 400,
+        "supply_type": "3AC",
+        "power_factor": 0.80,
+        "efficiency": 0.85,
+        "demand_factor": 1.0
+      }
+    },
+    {
+      "circuit_id": "CIR-004",
+      "description": "Panel Heater",
+      "load": {
+        "tag": "-H1",
+        "description": "Panel Heater",
+        "power_kw": 1.0,
+        "voltage_v": 230,
+        "supply_type": "1AC",
+        "power_factor": 1.0,
+        "efficiency": 1.0,
+        "demand_factor": 0.5
+      }
+    }
+  ]
+}
