@@ -1,8 +1,8 @@
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 
 
-class SupplyType(str, Enum):
+class SupplyType(StrEnum):
     """Supported electrical supply types."""
 
     AC_SINGLE_PHASE = "1AC"
