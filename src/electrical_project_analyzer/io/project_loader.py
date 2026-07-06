@@ -2,16 +2,16 @@ import json
 from pathlib import Path
 from typing import Any
 
-from electrical_project_analyzer.domain.circuit import (
-    Circuit,
+from electrical_project_analyzer.domain.circuit import Circuit
+from electrical_project_analyzer.domain.equipment import (
+    Equipment,
+    EquipmentCategory,
 )
 from electrical_project_analyzer.domain.load import (
     Load,
     SupplyType,
 )
-from electrical_project_analyzer.domain.project import (
-    Project,
-)
+from electrical_project_analyzer.domain.project import Project
 
 
 def load_project_from_json(
@@ -50,11 +50,39 @@ def load_project_from_json(
             ),
         )
 
+        protection_data = circuit_data.get("protection_device")
+
+        protection_device = None
+
+        if protection_data is not None:
+            protection_device = Equipment(
+                tag=protection_data["tag"],
+                category=EquipmentCategory(protection_data["category"]),
+                manufacturer=protection_data.get("manufacturer"),
+                model=protection_data.get("model"),
+                description=protection_data.get("description"),
+            )
+
         circuit = Circuit(
             circuit_id=circuit_data["circuit_id"],
             description=circuit_data["description"],
             load=load,
+            protection_device=protection_device,
         )
+
+        for equipment_data in circuit_data.get(
+            "equipment",
+            [],
+        ):
+            equipment = Equipment(
+                tag=equipment_data["tag"],
+                category=EquipmentCategory(equipment_data["category"]),
+                manufacturer=equipment_data.get("manufacturer"),
+                model=equipment_data.get("model"),
+                description=equipment_data.get("description"),
+            )
+
+            circuit.add_equipment(equipment)
 
         project.add_circuit(circuit)
 
