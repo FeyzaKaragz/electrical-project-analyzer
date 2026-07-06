@@ -21,6 +21,7 @@ class Load:
     supply_type: SupplyType
     power_factor: float = 1.0
     efficiency: float = 1.0
+    demand_factor: float = 1.0
 
     def __post_init__(self) -> None:
         if not self.tag.strip():
@@ -37,3 +38,5 @@ class Load:
 
         if not 0 < self.efficiency <= 1:
             raise ValueError("Efficiency must be between 0 and 1.")
+        if not 0 < self.demand_factor <= 1:
+            raise ValueError("Demand factor must be between 0 and 1.")
