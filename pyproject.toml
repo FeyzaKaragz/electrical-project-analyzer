@@ -7,7 +7,9 @@ authors = [
     { name = "Feyza Karagöz Becerik", email = "feyza.karagz@outlook.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "pymupdf>=1.28.0",
+]
 
 [project.scripts]
 electrical-project-analyzer = "electrical_project_analyzer:main"
