@@ -6,9 +6,7 @@ from electrical_project_analyzer.drawing.pdf_reader import (
 
 
 def main() -> None:
-    pdf_path = Path(
-        "data/sample_pdfs/test_drawing.pdf"
-    )
+    pdf_path = Path("data/sample_pdfs/test_drawing.pdf")
 
     reader = PdfReader(pdf_path)
 
