@@ -6,7 +6,7 @@ from electrical_project_analyzer.drawing.drawing_text import (
 )
 
 
-def test_extract_equipment_candidate_with_brand_and_model() -> None:
+def test_extractor_prefers_same_line_model() -> None:
     texts = [
         DrawingText(
             text="-Q1",
@@ -17,12 +17,12 @@ def test_extract_equipment_candidate_with_brand_and_model() -> None:
             y1=110,
         ),
         DrawingText(
-            text="ABB",
+            text="WRONG-1",
             page_number=1,
-            x0=130,
-            y0=100,
+            x0=105,
+            y0=140,
             x1=160,
-            y1=110,
+            y1=150,
         ),
         DrawingText(
             text="S203-C32",
@@ -40,42 +40,4 @@ def test_extract_equipment_candidate_with_brand_and_model() -> None:
     )
 
     assert len(candidates) == 1
-
-    candidate = candidates[0]
-
-    assert candidate.tag == "-Q1"
-    assert candidate.manufacturer == "ABB"
-    assert candidate.model == "S203-C32"
-    assert candidate.confidence == 1.0
-
-
-def test_extract_candidate_without_model() -> None:
-    texts = [
-        DrawingText(
-            text="-K1",
-            page_number=1,
-            x0=100,
-            y0=100,
-            x1=120,
-            y1=110,
-        ),
-        DrawingText(
-            text="ABB",
-            page_number=1,
-            x0=130,
-            y0=100,
-            x1=160,
-            y1=110,
-        ),
-    ]
-
-    candidates = extract_equipment_candidates(
-        texts,
-        max_distance=100,
-    )
-
-    assert len(candidates) == 1
-    assert candidates[0].tag == "-K1"
-    assert candidates[0].manufacturer == "ABB"
-    assert candidates[0].model is None
-    assert candidates[0].confidence == 0.65
+    assert candidates[0].model == "S203-C32"

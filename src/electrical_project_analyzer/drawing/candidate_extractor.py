@@ -7,6 +7,9 @@ from electrical_project_analyzer.drawing.equipment_candidate import (
 from electrical_project_analyzer.drawing.text_geometry import (
     find_nearby_texts,
 )
+from electrical_project_analyzer.drawing.text_matcher import (
+    select_best_text_match,
+)
 from electrical_project_analyzer.drawing.text_patterns import (
     is_manufacturer_text,
     is_model_text,
@@ -31,9 +34,25 @@ def extract_equipment_candidates(
             max_distance=max_distance,
         )
 
-        manufacturer = _find_first_manufacturer(nearby_texts)
+        manufacturer_match = select_best_text_match(
+            source=tag_text,
+            candidates=nearby_texts,
+            predicate=is_manufacturer_text,
+            max_distance=max_distance,
+        )
 
-        model = _find_first_model(nearby_texts)
+        model_match = select_best_text_match(
+            source=tag_text,
+            candidates=nearby_texts,
+            predicate=is_model_text,
+            max_distance=max_distance,
+        )
+
+        manufacturer = (
+            manufacturer_match.item.text if manufacturer_match is not None else None
+        )
+
+        model = model_match.item.text if model_match is not None else None
 
         confidence = _calculate_candidate_confidence(
             manufacturer=manufacturer,
@@ -51,26 +70,6 @@ def extract_equipment_candidates(
         )
 
     return candidates
-
-
-def _find_first_manufacturer(
-    nearby_texts: list[DrawingText],
-) -> str | None:
-    for item in nearby_texts:
-        if is_manufacturer_text(item.text):
-            return item.text
-
-    return None
-
-
-def _find_first_model(
-    nearby_texts: list[DrawingText],
-) -> str | None:
-    for item in nearby_texts:
-        if is_model_text(item.text):
-            return item.text
-
-    return None
 
 
 def _calculate_candidate_confidence(
