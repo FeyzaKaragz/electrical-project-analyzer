@@ -1,6 +1,12 @@
 from pathlib import Path
 
 from electrical_project_analyzer.bom.aggregator import create_bom
+from electrical_project_analyzer.catalog.catalog_loader import (
+    load_catalog_from_json,
+)
+from electrical_project_analyzer.catalog.equipment_catalog import (
+    EquipmentCatalog,
+)
 from electrical_project_analyzer.drawing.candidate_analysis import (
     analyze_candidates,
 )
@@ -11,6 +17,9 @@ from electrical_project_analyzer.drawing.candidate_extractor import (
     extract_equipment_candidates,
 )
 from electrical_project_analyzer.drawing.pdf_reader import PdfReader
+from electrical_project_analyzer.exporters.excel_report import (
+    export_pdf_analysis_report,
+)
 
 
 def main() -> None:
@@ -32,20 +41,35 @@ def main() -> None:
 
     equipment_list = convert_candidates_to_equipment(report.unique_valid_candidates)
 
-    bom = create_bom(equipment_list)
+    catalog_items = load_catalog_from_json(Path("data/catalog/equipment_catalog.json"))
+
+    catalog = EquipmentCatalog(catalog_items)
+
+    enriched_equipment_list = catalog.enrich_equipment_list(equipment_list)
+
+    bom = create_bom(enriched_equipment_list)
+
+    output_path = Path("data/output/pdf_analysis_report.xlsx")
+
+    export_pdf_analysis_report(
+        output_path=output_path,
+        report=report,
+        bom=bom,
+    )
 
     print()
     print("PDF BOM EXTRACTION")
     print("=" * 80)
 
     print(f"File: {pdf_path}")
+    print(f"Excel report: {output_path}")
     print(f"Extracted text count: {len(texts)}")
     print(f"Candidate count: {report.total_candidates}")
     print(f"Valid candidate count: {len(report.valid_candidates)}")
     print(f"Unique valid candidate count: {len(report.unique_valid_candidates)}")
     print(f"Review required count: {len(report.review_required_candidates)}")
     print(f"Duplicate tag count: {len(report.duplicate_tag_counts)}")
-    print(f"Equipment count: {len(equipment_list)}")
+    print(f"Equipment count: {len(enriched_equipment_list)}")
     print(f"BOM row count: {len(bom)}")
 
     print()

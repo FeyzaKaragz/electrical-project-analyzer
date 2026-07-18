@@ -1,0 +1,26 @@
+[
+  {
+    "manufacturer": "ABB",
+    "model": "S203-C32",
+    "category": "MCB",
+    "description": "3-pole miniature circuit breaker, C curve, 32 A"
+  },
+  {
+    "manufacturer": "ABB",
+    "model": "S203-C16",
+    "category": "MCB",
+    "description": "3-pole miniature circuit breaker, C curve, 16 A"
+  },
+  {
+    "manufacturer": "DANFOSS",
+    "model": "FC-280",
+    "category": "VFD",
+    "description": "Danfoss VLT Midi Drive FC 280 frequency converter"
+  },
+  {
+    "manufacturer": "SIEMENS",
+    "model": "6ES7214-1AG40-0XB0",
+    "category": "PLC",
+    "description": "Siemens S7-1200 CPU 1214C DC/DC/DC"
+  }
+]
