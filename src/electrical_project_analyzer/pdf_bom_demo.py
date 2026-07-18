@@ -1,11 +1,11 @@
 from pathlib import Path
 
 from electrical_project_analyzer.bom.aggregator import create_bom
-from electrical_project_analyzer.catalog.catalog_loader import (
-    load_catalog_from_json,
+from electrical_project_analyzer.catalog.sqlite_catalog_repository import (
+    SQLiteCatalogRepository,
 )
-from electrical_project_analyzer.catalog.equipment_catalog import (
-    EquipmentCatalog,
+from electrical_project_analyzer.catalog.sqlite_equipment_catalog import (
+    SQLiteEquipmentCatalog,
 )
 from electrical_project_analyzer.drawing.candidate_analysis import (
     analyze_candidates,
@@ -41,10 +41,11 @@ def main() -> None:
 
     equipment_list = convert_candidates_to_equipment(report.unique_valid_candidates)
 
-    catalog_items = load_catalog_from_json(Path("data/catalog/equipment_catalog.json"))
+    catalog_repository = SQLiteCatalogRepository(
+        Path("data/catalog/equipment_catalog.db")
+    )
 
-    catalog = EquipmentCatalog(catalog_items)
-
+    catalog = SQLiteEquipmentCatalog(catalog_repository)
     enriched_equipment_list = catalog.enrich_equipment_list(equipment_list)
 
     bom = create_bom(enriched_equipment_list)
