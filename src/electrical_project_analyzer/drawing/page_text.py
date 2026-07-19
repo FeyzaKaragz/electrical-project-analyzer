@@ -20,3 +20,12 @@ def get_page_text(
     )
 
     return " ".join(item.text.strip() for item in ordered_items if item.text.strip())
+
+
+def get_page_items(
+    texts: list[DrawingText],
+    page_number: int,
+) -> list[DrawingText]:
+    """Return drawing text items belonging to one PDF page."""
+
+    return [item for item in texts if item.page_number == page_number]
