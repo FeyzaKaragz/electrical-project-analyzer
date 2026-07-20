@@ -36,39 +36,23 @@ def print_result(
 ) -> None:
     """Print one cable engineering check result."""
 
-    print(
-        f"[{result.severity.value}] "
-        f"{result.rule_code}"
-    )
-    print(
-        f"  Message: {result.message}"
-    )
+    print(f"[{result.severity.value}] {result.rule_code}")
+    print(f"  Message: {result.message}")
 
     if result.circuit_name is not None:
-        print(
-            f"  Circuit: {result.circuit_name}"
-        )
+        print(f"  Circuit: {result.circuit_name}")
 
     if result.page_number is not None:
-        print(
-            f"  Page: {result.page_number}"
-        )
+        print(f"  Page: {result.page_number}")
 
     if result.actual_value is not None:
-        print(
-            f"  Actual: {result.actual_value}"
-        )
+        print(f"  Actual: {result.actual_value}")
 
     if result.expected_value is not None:
-        print(
-            f"  Expected: {result.expected_value}"
-        )
+        print(f"  Expected: {result.expected_value}")
 
     if result.recommendation is not None:
-        print(
-            "  Recommendation: "
-            f"{result.recommendation}"
-        )
+        print(f"  Recommendation: {result.recommendation}")
 
     print()
 
@@ -76,20 +60,11 @@ def print_result(
 def main() -> None:
     """Run Session 17 checks with sample values."""
 
-    project_root = (
-        Path(__file__).resolve().parents[2]
-    )
+    project_root = Path(__file__).resolve().parents[2]
 
-    table_path = (
-        project_root
-        / "data"
-        / "engineering"
-        / "cable_ampacity_table.json"
-    )
+    table_path = project_root / "data" / "engineering" / "cable_ampacity_table.json"
 
-    tables = load_cable_ampacity_tables(
-        table_path
-    )
+    tables = load_cable_ampacity_tables(table_path)
 
     circuit = DemoCableCircuit(
         page_number=3,
@@ -125,9 +100,7 @@ def main() -> None:
     pe_input = ProtectiveConductorInput(
         page_number=circuit.page_number,
         circuit_name=circuit.circuit_name,
-        phase_section_mm2=(
-            circuit.motor_cable_section_mm2
-        ),
+        phase_section_mm2=(circuit.motor_cable_section_mm2),
         pe_section_mm2=4.0,
         same_material=True,
         same_cable_or_enclosure=True,
@@ -136,29 +109,13 @@ def main() -> None:
     print("PROTECTIVE CONDUCTOR CHECK")
     print("=" * 60)
 
-    print_result(
-        check_protective_conductor_section(
-            pe_input
-        )
-    )
+    print_result(check_protective_conductor_section(pe_input))
 
     print("Engineering notes:")
-    print(
-        "- The JSON ampacity table is development "
-        "data, not approved data."
-    )
-    print(
-        "- Unverified ampacity tables intentionally "
-        "produce REVIEW."
-    )
-    print(
-        "- Voltage drop is a first-pass resistive "
-        "calculation."
-    )
-    print(
-        "- Detailed design must include AC and "
-        "VFD-specific effects."
-    )
+    print("- The JSON ampacity table is development data, not approved data.")
+    print("- Unverified ampacity tables intentionally produce REVIEW.")
+    print("- Voltage drop is a first-pass resistive calculation.")
+    print("- Detailed design must include AC and VFD-specific effects.")
 
 
 if __name__ == "__main__":
