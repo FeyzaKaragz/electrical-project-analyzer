@@ -1,0 +1,40 @@
+{
+  "metadata": {
+    "purpose": "Software development and automated test data only",
+    "engineering_status": "NOT APPROVED FOR DESIGN",
+    "notes": [
+      "Replace these values with a company-approved and traceable table.",
+      "Every production table must identify its source and conditions."
+    ]
+  },
+  "tables": [
+    {
+      "table_id": "DEV-CU-XLPE-TRAY-3",
+      "verification_status": "development",
+      "source_reference": "Replace with company-approved source",
+      "installation_method": "cable_tray",
+      "conductor_material": "copper",
+      "insulation_material": "xlpe_90c",
+      "loaded_conductors": 3,
+      "reference_ambient_temperature_c": 30.0,
+      "ambient_temperature_factors": {
+        "25": 1.04,
+        "30": 1.0,
+        "35": 0.96,
+        "40": 0.91,
+        "45": 0.87,
+        "50": 0.82
+      },
+      "ampacity_by_section_mm2": {
+        "1.5": 22.0,
+        "2.5": 30.0,
+        "4": 40.0,
+        "6": 51.0,
+        "10": 70.0,
+        "16": 94.0,
+        "25": 119.0,
+        "35": 148.0
+      }
+    }
+  ]
+}
