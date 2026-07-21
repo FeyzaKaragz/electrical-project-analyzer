@@ -22,6 +22,9 @@ from electrical_project_analyzer.drawing.candidate_converter import (
 from electrical_project_analyzer.drawing.candidate_extractor import (
     extract_equipment_candidates,
 )
+from electrical_project_analyzer.drawing.motor_circuit_extractor import (
+    extract_motor_circuits,
+)
 from electrical_project_analyzer.drawing.pdf_reader import (
     PdfReader,
 )
@@ -159,4 +162,9 @@ class ExistingPdfPipeline:
     ) -> tuple[object, ...]:
         """Extract motor circuits from the PDF."""
 
-        raise NotImplementedError("Motor circuit extraction will be connected later.")
+        reader = PdfReader(pdf_path)
+        texts = reader.extract_words()
+
+        circuits = extract_motor_circuits(texts)
+
+        return tuple(circuits)
