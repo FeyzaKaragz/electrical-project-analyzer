@@ -13,10 +13,7 @@ def print_finding(
 ) -> None:
     """Print one normalized engineering finding."""
 
-    print(
-        f"[{finding.severity.value}] "
-        f"{finding.rule_code}"
-    )
+    print(f"[{finding.severity.value}] {finding.rule_code}")
 
     if finding.page_number is not None:
         print(f"  Page: {finding.page_number}")
@@ -33,16 +30,12 @@ def print_finding(
         print(f"  Expected: {finding.expected_value}")
 
     if finding.recommendation is not None:
-        print(
-            f"  Recommendation: "
-            f"{finding.recommendation}"
-        )
+        print(f"  Recommendation: {finding.recommendation}")
 
     print()
 
 
-def create_demo_result_groups(
-) -> tuple[
+def create_demo_result_groups() -> tuple[
     list[CheckResult],
     list[CheckResult],
     list[CheckResult],
@@ -60,10 +53,7 @@ def create_demo_result_groups(
         CheckResult(
             rule_code="VFD_CURRENT_001",
             severity=CheckSeverity.ERROR,
-            message=(
-                "VFD rated current is lower than "
-                "motor rated current."
-            ),
+            message=("VFD rated current is lower than motor rated current."),
             page_number=4,
             circuit_name="ODS-2000 Pump",
             actual_value="10.00 A",
@@ -76,17 +66,12 @@ def create_demo_result_groups(
         CheckResult(
             rule_code="CABLE_VOLTAGE_DROP_001",
             severity=CheckSeverity.WARNING,
-            message=(
-                "Approximate voltage drop exceeds "
-                "the configured limit."
-            ),
+            message=("Approximate voltage drop exceeds the configured limit."),
             page_number=5,
             circuit_name="Water Cooling Loop Pump",
             actual_value="3.80%",
             expected_value="<= 3.00%",
-            recommendation=(
-                "Review the cable section and length."
-            ),
+            recommendation=("Review the cable section and length."),
         ),
         CheckResult(
             rule_code="CABLE_MCB_001",
@@ -97,10 +82,7 @@ def create_demo_result_groups(
             ),
             page_number=6,
             circuit_name="Auxiliary Pump",
-            recommendation=(
-                "Enter the installation method and "
-                "correction factors."
-            ),
+            recommendation=("Enter the installation method and correction factors."),
         ),
     ]
 
@@ -108,26 +90,17 @@ def create_demo_result_groups(
         CheckResult(
             rule_code="RCD_TYPE_001",
             severity=CheckSeverity.ERROR,
-            message=(
-                "The installed RCD type does not "
-                "match the required type."
-            ),
+            message=("The installed RCD type does not match the required type."),
             page_number=3,
             circuit_name="ODS-1000 Pump",
             actual_value="A",
             expected_value="B",
-            recommendation=(
-                "Review the VFD manufacturer "
-                "RCD requirement."
-            ),
+            recommendation=("Review the VFD manufacturer RCD requirement."),
         ),
         CheckResult(
             rule_code="MOTOR_OVERLOAD_001",
             severity=CheckSeverity.PASS,
-            message=(
-                "The VFD electronic motor overload "
-                "protection is enabled."
-            ),
+            message=("The VFD electronic motor overload protection is enabled."),
             page_number=3,
             circuit_name="ODS-1000 Pump",
         ),
@@ -169,20 +142,14 @@ def main() -> None:
     print(f"WARNING: {report.summary.warning_count}")
     print(f"ERROR: {report.summary.error_count}")
     print(f"REVIEW: {report.summary.review_count}")
-    print(
-        "Actionable: "
-        f"{report.summary.actionable_count}"
-    )
+    print(f"Actionable: {report.summary.actionable_count}")
     print()
 
     print("ACTIONABLE FINDINGS")
     print("=" * 60)
 
     for finding in report.actionable_findings:
-        print(
-            f"{finding.severity.value}: "
-            f"{finding.rule_code}"
-        )
+        print(f"{finding.severity.value}: {finding.rule_code}")
 
 
 if __name__ == "__main__":
