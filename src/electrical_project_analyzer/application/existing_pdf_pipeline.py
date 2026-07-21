@@ -6,12 +6,32 @@ from electrical_project_analyzer.application.analysis_service import (
 from electrical_project_analyzer.application.raw_analysis_result import (
     RawProjectAnalysisResult,
 )
+from electrical_project_analyzer.bom.aggregator import create_bom
+from electrical_project_analyzer.catalog.sqlite_catalog_repository import (
+    SQLiteCatalogRepository,
+)
+from electrical_project_analyzer.catalog.sqlite_equipment_catalog import (
+    SQLiteEquipmentCatalog,
+)
+from electrical_project_analyzer.drawing.candidate_analysis import (
+    analyze_candidates,
+)
+from electrical_project_analyzer.drawing.candidate_converter import (
+    convert_candidates_to_equipment,
+)
+from electrical_project_analyzer.drawing.candidate_extractor import (
+    extract_equipment_candidates,
+)
 from electrical_project_analyzer.drawing.pdf_reader import (
     PdfReader,
 )
 from electrical_project_analyzer.drawing.project_rating_parser import (
     parse_project_rating,
 )
+
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+
+DEFAULT_CATALOG_DB_PATH = PROJECT_ROOT / "data" / "catalog" / "equipment_catalog.db"
 
 
 def _report_progress(
@@ -28,6 +48,14 @@ def _report_progress(
 
 class ExistingPdfPipeline:
     """Use the existing PDF modules to extract raw project data."""
+
+    def __init__(
+        self,
+        catalog_db_path: Path | None = None,
+    ) -> None:
+        self._catalog_db_path = (
+            catalog_db_path if catalog_db_path is not None else DEFAULT_CATALOG_DB_PATH
+        )
 
     def analyze(
         self,
@@ -93,9 +121,37 @@ class ExistingPdfPipeline:
         self,
         pdf_path: Path,
     ) -> tuple[object, ...]:
-        """Extract BOM items from the PDF."""
+        """Extract and enrich BOM items from the PDF."""
 
-        raise NotImplementedError("BOM extraction will be connected in the next step.")
+        if not self._catalog_db_path.exists():
+            raise FileNotFoundError(
+                f"Equipment catalog database does not exist: {self._catalog_db_path}"
+            )
+
+        reader = PdfReader(pdf_path)
+        texts = reader.extract_words()
+
+        candidates = extract_equipment_candidates(
+            texts,
+            max_distance=100.0,
+        )
+
+        report = analyze_candidates(
+            candidates,
+            min_confidence=1.0,
+        )
+
+        equipment_list = convert_candidates_to_equipment(report.unique_valid_candidates)
+
+        catalog_repository = SQLiteCatalogRepository(self._catalog_db_path)
+
+        catalog = SQLiteEquipmentCatalog(catalog_repository)
+
+        enriched_equipment_list = catalog.enrich_equipment_list(equipment_list)
+
+        bom = create_bom(enriched_equipment_list)
+
+        return tuple(bom)
 
     def _extract_motor_circuits(
         self,
